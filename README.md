@@ -2,7 +2,7 @@
 
 [日本語版はこちら](./README.ja.md)
 
-A sound-first Mandarin trainer for Japanese speakers that runs in a smartphone browser (installable PWA, works offline).
+A sound-first Mandarin trainer for Japanese speakers that runs in a smartphone or PC browser (installable PWA, works offline).
 
 Japanese speakers can often guess the meaning of Chinese words from kanji, which hides weak listening, pronunciation and syntax skills. LearnChinese splits every word into separate **skill edges** (sound → meaning, meaning → pinyin, tone perception, …), schedules each one with FSRS, uses tasks that cannot be solved from kanji alone, trains tone and consonant perception with minimal pairs, and measures progress with the **dissociation index** (kanji → meaning accuracy minus audio → meaning accuracy on the same words).
 
@@ -16,6 +16,8 @@ The design rationale is in [Docs/DesignSpec.md](./Docs/DesignSpec.md) and the co
 - Scaffolding levels L0–L4 per edge, short-interval retries after errors.
 - Progress: dissociation index history (overall and by homograph class), tone confusion matrices, contrast accuracy, grammar mastery, per-word edge states.
 - Research: append-only response event log (IndexedDB), CSV export with the design-spec schema, JSON backup/restore, anonymous learner ID and condition label.
+- Responsive layout: bottom tab bar on phones; sidebar and multi-column cards on wide (≥ 900 px) screens.
+- Keyboard shortcuts in practice on PC: `1`–`9` choose an option, `Enter` next, `Space` / `R` replay.
 - UI in English and Japanese.
 
 ## Requirements

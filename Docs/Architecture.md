@@ -10,12 +10,14 @@ LearnChinese is a client-only PWA (Vue 3 + TypeScript + Vite). All learner state
 flowchart TB
   subgraph UI["UI (Src/Views, Src/Components)"]
     Views["ViewHome / ViewPractice / ViewStats / ViewWords / ViewSettings"]
+    Nav["BarNavigation"]
     Runner["RunnerTask"]
     Tasks["TaskPictureChoice (T1) · TaskToneChoice / TaskToneSequence / TaskSegmentChoice (T2) · TaskPinyinInput (T3) · TaskRoleChoice (T6)"]
   end
   subgraph State["Composables"]
     UseLearner["useLearner (events, model, settings)"]
     UsePlayback["usePlayback"]
+    UseShortcuts["useShortcutsTask"]
   end
   subgraph Domain["Domain (pure TypeScript, unit-tested)"]
     BuilderSession --> BuilderTask
@@ -37,6 +39,7 @@ flowchart TB
   Content["Content: CatalogContent, Words.json, MinimalPairs, GrammarPoints"]
   Views --> Runner --> Tasks
   Runner --> UseLearner
+  Runner --> UseShortcuts
   Tasks --> UsePlayback --> PlayerSpeech
   UseLearner --> StoreEvent
   UseLearner --> ModelLearner
@@ -44,6 +47,8 @@ flowchart TB
   Views --> BuilderAssessment
   Domain --> Content
 ```
+
+Responsive layout: one breakpoint at 900 px. Below it, a single 560 px column with a fixed bottom tab bar (`BarNavigation`); above it, `App.vue` switches to a sidebar grid and views use the shared `.layout-cards` class (CSS multi-column) from `Src/Styles/Global.css`. Practice stays one column (max 760 px). `useShortcutsTask` maps keys to clicks on `.option`, `.button-primary` and `.button-play` inside `RunnerTask`; number badges and the key hint appear only for `(hover: hover) and (pointer: fine)`.
 
 ## Main classes
 

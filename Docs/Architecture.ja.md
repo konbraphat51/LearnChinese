@@ -10,12 +10,14 @@ LearnChinese はクライアントのみで動くPWA（Vue 3 + TypeScript + Vite
 flowchart TB
   subgraph UI["UI (Src/Views, Src/Components)"]
     Views["ViewHome / ViewPractice / ViewStats / ViewWords / ViewSettings"]
+    Nav["BarNavigation"]
     Runner["RunnerTask"]
     Tasks["TaskPictureChoice (T1) · TaskToneChoice / TaskToneSequence / TaskSegmentChoice (T2) · TaskPinyinInput (T3) · TaskRoleChoice (T6)"]
   end
   subgraph State["Composables"]
     UseLearner["useLearner (events, model, settings)"]
     UsePlayback["usePlayback"]
+    UseShortcuts["useShortcutsTask"]
   end
   subgraph Domain["Domain（純粋なTypeScript、単体テスト対象）"]
     BuilderSession --> BuilderTask
@@ -37,6 +39,7 @@ flowchart TB
   Content["Content: CatalogContent, Words.json, MinimalPairs, GrammarPoints"]
   Views --> Runner --> Tasks
   Runner --> UseLearner
+  Runner --> UseShortcuts
   Tasks --> UsePlayback --> PlayerSpeech
   UseLearner --> StoreEvent
   UseLearner --> ModelLearner
@@ -44,6 +47,8 @@ flowchart TB
   Views --> BuilderAssessment
   Domain --> Content
 ```
+
+レスポンシブ対応: 境界は900pxの1つだけです。それ未満は幅560pxの1列と固定の下部タブバー（`BarNavigation`）、それ以上は `App.vue` がサイドバー付きのグリッドに切り替わり、各画面は `Src/Styles/Global.css` の共通クラス `.layout-cards`（CSSの段組み）で2列になります。練習画面は1列のまま（最大760px）。`useShortcutsTask` は `RunnerTask` 内の `.option`・`.button-primary`・`.button-play` をキー操作でクリックします。番号バッジとキー操作の案内は `(hover: hover) and (pointer: fine)` の端末でのみ表示します。
 
 ## 主なクラス
 
