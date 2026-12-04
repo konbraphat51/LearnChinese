@@ -1,0 +1,186 @@
+# hanzi|japaneseForm|homographClass|emoji|meaningJa|meaningEn|noteJa|noteEn|pinyinOverride
+# homographClass: same=同形同義, similar=同形類義, different=同形異義, posMismatch=品詞ズレ, none=非同形
+# Provisional classification by the developer; must be verified by two raters (design spec stage 0).
+学习|学習|same|📚|勉強する・学ぶ|to study|||
+学生|学生|same|🧑‍🎓|学生|student|||xue2 sheng1
+学校|学校|same|🏫|学校|school|||
+电话|電話|same|📞|電話|telephone|||
+中国|中国|same|🇨🇳|中国|China|||
+水|水|same|💧|水|water|||
+茶|茶|same|🍵|お茶|tea|||
+猫|猫|same|🐱|猫|cat|||
+山|山|same|⛰️|山|mountain|||
+三|三|same|3️⃣|三|three|||
+四|四|same|4️⃣|四|four|||
+十|十|same|🔟|十|ten|||
+七|七|same|7️⃣|七|seven|||
+雨|雨|same|☔|雨|rain|||
+鱼|魚|same|🐟|魚|fish|||
+马|馬|same|🐴|馬|horse|||
+树|樹|same|🌳|木|tree|||
+门|門|same|🚪|ドア・門|door|||
+河|河|same|🏞️|川|river|||
+鸡|鶏|same|🐔|ニワトリ|chicken|||
+船|船|same|⛵|船|boat|||
+羊|羊|same|🐑|羊|sheep|||
+心|心|same|❤️|心|heart|||
+买|買|same|🛒|買う|to buy|||
+卖|売|same|🏷️|売る|to sell|||
+读|読|same|📖|読む|to read|||
+来|来|same|⬅️|来る|to come|||
+坐|坐|same|🪑|座る|to sit|||
+椅子|椅子|same|💺|椅子|chair|||
+时间|時間|same|⌛|時間|time (duration)|||
+电|電|same|⚡|電気|electricity|||
+机会|機会|same|🍀|機会・チャンス|opportunity|||
+留学生|留学生|same|🌏|留学生|international student|||
+商店|商店|same|🏪|店|shop|||
+天气|天気|same|⛅|天気|weather|||
+衣服|衣服|same|👕|服|clothes|||
+字|字|same|🔤|文字|character (letter)|||
+国家|国家|same|🏛️|国|country|||
+银行|銀行|same|🏦|銀行|bank|||
+地图|地図|same|🗺️|地図|map|||
+健康|健康|same|🩺|健康な|healthy|||
+热|熱|same|🔥|暑い・熱い|hot|||
+冷|冷|same|🥶|寒い・冷たい|cold|||
+高|高|same|🦒|（背が）高い|tall; high|||
+大|大|same|🐘|大きい|big|||
+小|小|same|🐭|小さい|small|||
+雪|雪|same|❄️|雪|snow|||
+风|風|same|🌬️|風|wind|||
+花|花|same|🌸|花|flower|||
+鸟|鳥|same|🐦|鳥|bird|||
+手|手|same|✋|手|hand|||
+月|月|same|🌙|月|moon; month|||
+人|人|same|🧍|人|person|||
+口|口|same|👄|口|mouth|||
+日|日|same|☀️|日・太陽|sun; day|||
+外国|外国|same|🌐|外国|foreign country|||
+有名|有名|same|🌟|有名な|famous|||
+结婚|結婚|same|💒|結婚する|to marry|||
+简单|簡単|same|👌|簡単な|simple|||
+容易|容易|same|🍰|簡単な・容易な|easy|||
+运动|運動|same|🏋️|運動する|to exercise|||
+生活|生活|same|🏡|生活|life (daily)|||
+准备|準備|same|📋|準備する|to prepare|||
+注意|注意|same|⚠️|注意する|to pay attention|||
+开始|開始|same|▶️|始める|to start|||
+幸福|幸福|same|😊|幸せな|happy (blessed)|||
+饺子|餃子|same|🥟|ギョーザ|dumpling|||
+球|球|same|⚽|ボール|ball|||
+游泳|遊泳|same|🏊|泳ぐ|to swim|||
+洗|洗|same|🧼|洗う|to wash|||
+开|開|same|🔓|開ける|to open|||
+绿|緑|same|🟢|緑の|green|||
+路|路|same|🛣️|道|road|||
+帽子|帽子|same|🧢|帽子|hat|||
+新|新|same|🆕|新しい|new|||
+盐|塩|same|🧂|塩|salt|||
+起床|起床|same|🌅|起きる|to get up|||
+纸|紙|same|📄|紙|paper|||
+灯|灯|same|🏮|明かり|lamp|||
+体育|体育|same|🤸|体育・スポーツ|physical education|||
+朋友|朋友|same|🫂|友達|friend|||
+医院|医院|similar|🏥|病院|hospital|日本語の「医院」は主に個人の診療所を指す。|Japanese 医院 usually means a small private clinic.|
+新闻|新聞|similar|📰|ニュース|news|日本語の「新聞」は紙の新聞（中国語では「报纸」）。|Japanese 新聞 means newspaper (Chinese 报纸).|
+饭店|飯店|similar|🏨|ホテル・レストラン|hotel; restaurant|日本語の「飯店」は主に中華料理店の店名に使う。|Japanese 飯店 is mostly a name for Chinese restaurants.|
+书|書|similar|📕|本|book|日本語の「書」は書道・書き物の意。|Japanese 書 means writing or calligraphy.|
+看|看|similar|👀|見る・読む|to look; to read|日本語の「看る」は世話をする意。|Japanese 看る means to look after.|
+说|説|similar|💬|話す・言う|to speak; to say|日本語の「説く」は説明する意。|Japanese 説く means to explain or preach.|
+写|写|similar|✍️|書く|to write|日本語の「写す」は書き写す・撮影する意。|Japanese 写す means to copy or photograph.|
+好|好|similar|👍|良い|good|日本語の「好む」は好きだという意。|Japanese 好む means to like.|
+想|想|similar|💭|～したい・思う|to want; to think|日本語の「想う」は心に思い浮かべる意。|Japanese 想う means to think of someone.|
+同学|同学|similar|🧑‍🤝‍🧑|同級生|classmate|日本語の「同学」は同じ学校で学ぶ意の古い語。|Japanese 同学 is an old word for studying at the same school.|
+钱|銭|similar|💰|お金|money|日本語の「銭」は小銭・旧通貨単位。|Japanese 銭 means small coins or an old currency unit.|
+菜|菜|similar|🥬|料理・野菜|dish; vegetable|日本語の「菜」は主に葉物野菜・おかず。|Japanese 菜 mainly means leafy greens or side dishes.|
+问题|問題|similar|❓|問題・質問|problem; question|中国語では「質問」の意味でも使う。|In Chinese it also means a question someone asks.|
+意见|意見|similar|🗨️|意見・不満|opinion; complaint|中国語では「不満・苦情」の意味でも使う。|In Chinese it can also mean a complaint.|
+老师|老師|similar|🧑‍🏫|先生（教師）|teacher|日本語の「老師」は年配の師・禅僧を指す。|Japanese 老師 refers to an elderly master or Zen priest.|
+笔|筆|similar|🖊️|ペン|pen|日本語の「筆」は毛筆。|Japanese 筆 means a writing brush.|
+叫|叫|similar|📣|呼ぶ・～という名前だ|to call; to be named|日本語の「叫ぶ」は大声を上げる意。|Japanese 叫ぶ means to shout.|
+请|請|similar|🙇|頼む・おごる|to ask; to treat (someone)|日本語の「請う」は願い求める意の文語。|Japanese 請う is a literary word for to beg.|
+汽车|汽車|different|🚗|自動車|car|日本語の「汽車」は蒸気機関車・列車。|Japanese 汽車 means a steam train.|
+走|走|different|🚶|歩く|to walk|日本語の「走る」は駆ける意。|Japanese 走る means to run.|
+床|床|different|🛏️|ベッド|bed|日本語の「床」は建物の床面。|Japanese 床 means floor.|
+大家|大家|different|👥|みんな|everyone|日本語の「大家」は家主。|Japanese 大家 means landlord.|
+先生|先生|different|🤵|～さん（男性）・夫|Mr.; husband|日本語の「先生」は教師・医師。|Japanese 先生 means teacher or doctor.|
+工作|工作|different|💼|仕事・働く|work; job|日本語の「工作」は工作物・裏工作。|Japanese 工作 means handicraft or maneuvering.|
+东西|東西|different|📦|物|thing|日本語の「東西」は東と西。|Japanese 東西 means east and west.|
+打算|打算|different|🗓️|～するつもり|to plan to|日本語の「打算」は損得勘定。|Japanese 打算 means self-interested calculation.|
+告诉|告訴|different|🗣️|知らせる・伝える|to tell|日本語の「告訴」は法的な訴え。|Japanese 告訴 means a legal complaint.|
+爱人|愛人|different|💑|配偶者|spouse|日本語の「愛人」は不倫相手。|Japanese 愛人 means an extramarital lover.|
+汤|湯|different|🍲|スープ|soup|日本語の「湯」はお湯。|Japanese 湯 means hot water.|
+时候|時候|different|⏰|～の時|time (when)|日本語の「時候」は季節・気候。|Japanese 時候 means season or climate.|
+汉语|漢語|different|🀄|中国語|Chinese language|日本語の「漢語」は漢字の音読みの語。|Japanese 漢語 means Sino-Japanese vocabulary.|
+便宜|便宜|different|💴|安い|cheap|日本語の「便宜」は都合がよいこと。|Japanese 便宜 means convenience.|
+意思|意思|different|🔍|意味|meaning|日本語の「意思」は考え・意向。|Japanese 意思 means intention.|
+安静|安静|different|🤫|静かな|quiet|日本語の「安静」は体を休めること。|Japanese 安静 means bed rest.|
+认识|認識|different|🤝|（人を）知っている|to know (a person)|日本語の「認識」は物事を理解すること。|Japanese 認識 means cognition or recognition.|
+节目|節目|different|🎭|番組・演目|program (show)|日本語の「節目」は区切り・転換点。|Japanese 節目 means a turning point.|
+生气|生気|different|😠|怒る|to get angry|日本語の「生気」は活気。|Japanese 生気 means vitality.|
+结束|結束|different|🏁|終わる|to end|日本語の「結束」は団結。|Japanese 結束 means unity.|
+方便|方便|different|🙆|便利な|convenient|日本語の「方便」は目的のための手段（嘘も方便）。|Japanese 方便 means an expedient means.|
+唱歌|唱歌|different|🎤|歌を歌う|to sing|日本語の「唱歌」は学校で歌う歌。|Japanese 唱歌 means a school song.|
+去|去|different|➡️|行く|to go|日本語の「去る」は離れる意。|Japanese 去る means to leave.|
+信|信|different|✉️|手紙|letter (mail)|日本語の「信」は信頼の意。|Japanese 信 means trust.|
+作业|作業|different|📓|宿題|homework|日本語の「作業」は仕事・作業。|Japanese 作業 means work or operation.|
+地方|地方|different|📍|場所|place|日本語の「地方」は地域・田舎。|Japanese 地方 means region or countryside.|
+关心|関心|different|🫶|気にかける|to care about|日本語の「関心」は興味（名詞）。|Japanese 関心 is a noun meaning interest.|
+努力|努力|posMismatch|💪|熱心だ・努力する|hard-working|中国語では「很努力」のように形容詞としても使う。|In Chinese it is also an adjective (很努力).|
+紧张|緊張|posMismatch|😰|緊張している|nervous|中国語では「很紧张」のように形容詞。|In Chinese it is an adjective (很紧张).|
+热情|熱情|posMismatch|🤗|親切で温かい|warm; enthusiastic|中国語では「很热情」のように形容詞としても使う。|In Chinese it is also an adjective (很热情).|
+丰富|豊富|posMismatch|🍱|豊富な・豊かにする|rich; to enrich|中国語では「丰富生活」のように動詞としても使う。|In Chinese it can also be a verb (丰富生活).|
+妈妈|母|none|👩|お母さん|mom|||
+爸爸|父|none|👨|お父さん|dad|||
+哥哥|兄|none|🧑|兄|older brother|||
+儿子|息子|none|👦|息子|son|||
+女儿|娘|none|👧|娘|daughter|||
+电脑|パソコン|none|💻|パソコン|computer|||
+电视|テレビ|none|📺|テレビ|television|||
+电影|映画|none|🎬|映画|movie|||
+飞机|飛行機|none|✈️|飛行機|airplane|||
+医生|医者|none|🧑‍⚕️|医者|doctor|||
+米饭|ご飯|none|🍚|ご飯|cooked rice|||
+苹果|りんご|none|🍎|りんご|apple|||
+狗|犬|none|🐶|犬|dog|||
+手机|携帯電話|none|📱|携帯電話|mobile phone|||
+下雨|雨が降る|none|🌧️|雨が降る|to rain|||
+吃|食べる|none|🍽️|食べる|to eat|||
+喝|飲む|none|🥤|飲む|to drink|||
+听|聞く|none|👂|聞く|to listen|||
+跑|走る|none|🏃|走る|to run|||
+睡觉|寝る|none|😴|寝る|to sleep|||
+漂亮|きれい|none|✨|きれいな|pretty|||
+喜欢|好き|none|😍|好きだ|to like|||
+知道|知る|none|🧠|知っている|to know (a fact)|||
+明天|明日|none|📅|明日|tomorrow|||
+今天|今日|none|📆|今日|today|||
+昨天|昨日|none|🔙|昨日|yesterday|||
+杯子|コップ|none|🥃|コップ|cup|||
+火车|列車|none|🚆|列車|train|||
+出租车|タクシー|none|🚕|タクシー|taxi|||
+鸡蛋|卵|none|🥚|卵|egg|||
+牛奶|牛乳|none|🥛|牛乳|milk|||
+水果|果物|none|🍇|果物|fruit|||
+下午|午後|none|🌇|午後|afternoon|||
+手表|腕時計|none|⌚|腕時計|wristwatch|||
+咖啡|コーヒー|none|☕|コーヒー|coffee|||
+啤酒|ビール|none|🍺|ビール|beer|||
+跳舞|踊る|none|💃|踊る|to dance|||
+觉得|思う|none|🤔|～と思う|to feel; to think|||
+旅游|旅行|none|🧳|旅行する|to travel|||
+墙|壁|none|🧱|壁|wall|||
+介绍|紹介|none|🙋|紹介する|to introduce|日本語の「紹介」と字の順序が逆。|The characters are in reverse order of Japanese 紹介.|
+再见|さようなら|none|👋|さようなら|goodbye|||
+谢谢|ありがとう|none|🙏|ありがとう|thank you|||
+高兴|うれしい|none|😄|うれしい|glad|||
+帮助|助ける|none|🤲|助ける|to help|||
+一起|一緒に|none|👫|一緒に|together|||
+自行车|自転車|none|🚲|自転車|bicycle|||
+书包|かばん|none|🎒|かばん|schoolbag|||
+面包|パン|none|🍞|パン|bread|||
+机场|空港|none|🛫|空港|airport|||
+车站|駅|none|🚏|駅・停留所|station; bus stop|||
+考试|試験|none|📝|試験|exam|||
+认真|真面目|none|🧐|真面目な|serious; earnest|||
