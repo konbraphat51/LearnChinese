@@ -266,7 +266,9 @@ export class ModelLearner {
     const state = this.ensureGrammar(grammarId);
     if (event.phase !== "diagnosis") this.reviewSkill("grammar", state, event, 0);
     const keySentence = event.itemId.split("#")[1] ?? "";
-    if (event.correct && event.novelty === "novel") state.streakNovelCorrect += 1;
+    // Mastery: consecutive unaided successes on unseen sentences during practice (diagnosis does not count).
+    const isCountable = event.phase !== "diagnosis" && event.supportsUsed.length === 0;
+    if (event.correct && event.novelty === "novel" && isCountable) state.streakNovelCorrect += 1;
     else if (event.correct === false) state.streakNovelCorrect = 0;
     if (state.streakNovelCorrect >= thresholdMasteryGrammar) state.isMastered = true;
     state.keysSeen.add(keySentence);
@@ -286,6 +288,7 @@ export class ModelLearner {
       const e1 = this.ensureEdge(word.id, "E1");
       this.reviewSkill("E1", e1, { ...event, supportLevel: 1 }, 1);
       e1.level = 2;
+      this.enableEdge(word.id, "E2", event.timestamp);
     }
     if (event.taskType === "ASSESS_KANJI") {
       const e5 = this.ensureEdge(word.id, "E5");
