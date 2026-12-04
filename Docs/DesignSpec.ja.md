@@ -1,5 +1,7 @@
 # 日本語母語話者向け中国語学習ソフトウェア設計書
 
+> 英語版: [DesignSpec.md](./DesignSpec.md)（日本語版が原文）
+
 Dec 4, 2026 · @R
 
 ## 設計の要旨
@@ -39,7 +41,19 @@ Bを先に数週間回すと、語彙の同形分類、例文、音声素材、�
 
 構成は、ブラウザで動くクライアント、Pythonのサーバー、データ層、オフラインの教材作成の4つに分かれる。学習者モデルが出題の中心で、すべての回答はイベントログに記録され、そこから状態と評価指標を再計算できる。
 
-&#91;embedded content: 全体アーキテクチャ · クライアント、APIサーバー、データ、教材作成\]
+```mermaid
+flowchart LR
+  Client["Client (browser PWA)"] -->|answers, recordings| Session["Session control"]
+  Session --> TaskEngine["Task engine"]
+  Session --> Scheduler["Scheduler (FSRS per skill edge)"]
+  Session --> Learner["Learner model"]
+  Audio["Audio analysis"] --> Learner
+  Session --> Log[("Response event log")]
+  Log --> Eval["Evaluation & experiments (dissociation index)"]
+  Log --> Learner
+  Authoring["Offline content authoring"] --> Content[("Content data")]
+  Content --> TaskEngine
+```
 
 クライアントは課題を表示して回答と録音をサーバーへ送る。サーバーでは、課題エンジン・スケジューラ・学習者モデルの情報をもとにセッション制御が次の出題を決め、音声解析の結果も学習者モデルに反映される。評価・実験の機能は回答イベントログから解離指数などを計算する。
 
@@ -102,24 +116,24 @@ Bを先に数週間回すと、語彙の同形分類、例文、音声素材、�
 
 ### 回答イベントのスキーマ
 
-| フィールド                          | 内容                                                             |
-| ----------------------------------- | ---------------------------------------------------------------- |
-| learner\_id・session\_id・timestamp | 誰が、いつ                                                       |
-| task\_type                          | 課題の種類（課題エンジンの表のID）                               |
-| item\_id・edge                      | 対象の語・文・文法項目と技能エッジ                               |
-| stimulus\_modality                  | 提示（漢字／ピンイン／音声／画像・場面）の組合せ                 |
-| response\_mode                      | 選択／ピンイン入力／日本語入力／録音                             |
-| options\_shown                      | 選択肢の有無と内容（誤答選択肢の種類を含む）                     |
-| supports\_used                      | 漢字表示・ピンイン表示・訳・例文・ヒントの使用                   |
-| speaker\_id・speed                  | 音声の話者と速度                                                 |
-| replays                             | 音声の再生回数                                                   |
-| attempt\_no                         | 初回か、修正後の回答か                                           |
-| latency\_ms                         | 回答までの時間                                                   |
-| response・correct・error\_tag       | 回答、正誤、誤りの分類（未知語／音の弁別／語境界／構文解釈など） |
-| novelty                             | 訓練済みの例か、未見の組合せか                                   |
-| elapsed\_days                       | 前回そのエッジを練習してからの日数                               |
-| condition                           | 実験条件（研究モード時）                                         |
-| audio\_ref・f0\_ref                 | 録音と抽出したピッチ曲線への参照                                 |
+| フィールド                        | 内容                                                             |
+| --------------------------------- | ---------------------------------------------------------------- |
+| learner_id・session_id・timestamp | 誰が、いつ                                                       |
+| task_type                         | 課題の種類（課題エンジンの表のID）                               |
+| item_id・edge                     | 対象の語・文・文法項目と技能エッジ                               |
+| stimulus_modality                 | 提示（漢字／ピンイン／音声／画像・場面）の組合せ                 |
+| response_mode                     | 選択／ピンイン入力／日本語入力／録音                             |
+| options_shown                     | 選択肢の有無と内容（誤答選択肢の種類を含む）                     |
+| supports_used                     | 漢字表示・ピンイン表示・訳・例文・ヒントの使用                   |
+| speaker_id・speed                 | 音声の話者と速度                                                 |
+| replays                           | 音声の再生回数                                                   |
+| attempt_no                        | 初回か、修正後の回答か                                           |
+| latency_ms                        | 回答までの時間                                                   |
+| response・correct・error_tag      | 回答、正誤、誤りの分類（未知語／音の弁別／語境界／構文解釈など） |
+| novelty                           | 訓練済みの例か、未見の組合せか                                   |
+| elapsed_days                      | 前回そのエッジを練習してからの日数                               |
+| condition                         | 実験条件（研究モード時）                                         |
+| audio_ref・f0_ref                 | 録音と抽出したピッチ曲線への参照                                 |
 
 このスキーマがあれば、「漢字提示では正解するが音声提示では誤る」状態を語単位・学習者単位で集計できる。
 
