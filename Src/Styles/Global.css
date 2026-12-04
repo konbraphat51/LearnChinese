@@ -300,3 +300,26 @@ h3 {
     column-span: all;
   }
 }
+
+/* Number badges matching the 1–9 keyboard shortcuts, shown only with a mouse/trackpad. */
+@media (hover: hover) and (pointer: fine) {
+  .grid-options,
+  .list-options {
+    counter-reset: option;
+  }
+  .option {
+    position: relative;
+    counter-increment: option;
+  }
+  .option::after {
+    content: counter(option);
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font-size: 0.7rem;
+    color: var(--color-muted);
+  }
+  .option:hover:not(:disabled) {
+    border-color: var(--color-primary);
+  }
+}

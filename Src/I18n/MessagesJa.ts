@@ -61,6 +61,7 @@ export const messagesJa: MessagesSchema = {
     titleDiagnosis: "診断",
     titleAssessment: "テスト",
     quit: "終了",
+    shortcuts: "キーボード: 1〜9 で選択 · Enter で次へ · Space で再生",
     quitConfirm: "セッションを終了しますか？ここまでの回答は保存されています。",
     empty: "今は練習する項目がありません。また後で来てください。",
     phase: { diagnosis: "診断", warmup: "聞き取りウォームアップ", review: "復習", new: "新出語", grammar: "文法", transfer: "転移確認", assessment: "テスト" },

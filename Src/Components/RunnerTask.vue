@@ -1,5 +1,5 @@
 <template>
-  <div class="runner">
+  <div ref="root" class="runner">
     <header class="runner-header">
       <button type="button" class="button-text" @click="quit">{{ t("session.quit") }}</button>
       <span class="phase">{{ current ? t(`session.phase.${current.phase}`) : "" }}</span>
@@ -17,6 +17,7 @@
       <TaskRoleChoice v-else-if="current.kind === 'roleChoice'" :key="current.key" :item="current" :result="current.isAssessment ? null : result" @answer="submitAnswer" />
       <PanelFeedback v-if="result && !current.isAssessment" :item="current" :result="result" @next="advance" />
     </template>
+    <p class="hint-keys">{{ t("session.shortcuts") }}</p>
   </div>
 </template>
 
@@ -33,6 +34,7 @@ import TaskSegmentChoice from "./TaskSegmentChoice.vue";
 import TaskToneChoice from "./TaskToneChoice.vue";
 import TaskToneSequence from "./TaskToneSequence.vue";
 import { useLearner } from "../Composables/UseLearner";
+import { useShortcutsTask } from "../Composables/UseShortcutsTask";
 import { createEvent } from "../Domain/FactoryEvent";
 import type { ItemTask, PayloadAnswer } from "../Domain/ItemTask";
 import { scoreAnswer, type ScoreAnswer } from "../Domain/ScorerTask";
@@ -59,6 +61,8 @@ export default defineComponent({
     const timeShown = ref(Date.now());
     const eventsSession: EventResponse[] = [];
     const current = computed(() => queue.value[index.value]);
+    const root = ref<HTMLElement | null>(null);
+    useShortcutsTask(root);
 
     watch(current, () => {
       result.value = null;
@@ -107,7 +111,7 @@ export default defineComponent({
       if (window.confirm(t("session.quitConfirm"))) emit("quit");
     };
 
-    return { t, queue, index, result, current, submitAnswer, completeCard, advance, quit };
+    return { t, root, queue, index, result, current, submitAnswer, completeCard, advance, quit };
   },
 });
 </script>
@@ -138,5 +142,17 @@ export default defineComponent({
   height: 100%;
   background: var(--color-primary);
   transition: width 0.3s;
+}
+.hint-keys {
+  display: none;
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hint-keys {
+    display: block;
+  }
 }
 </style>

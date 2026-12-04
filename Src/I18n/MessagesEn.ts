@@ -59,6 +59,7 @@ export const messagesEn = {
     titleDiagnosis: "Diagnosis",
     titleAssessment: "Assessment",
     quit: "Quit",
+    shortcuts: "Keyboard: 1–9 choose · Enter next · Space replay",
     quitConfirm: "Quit this session? Answers so far are saved.",
     empty: "Nothing to practice right now. Come back later.",
     phase: { diagnosis: "Diagnosis", warmup: "Listening warm-up", review: "Review", new: "New words", grammar: "Grammar", transfer: "Transfer check", assessment: "Assessment" },
