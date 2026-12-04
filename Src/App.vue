@@ -1,19 +1,16 @@
 <template>
   <div class="app" :class="{ 'is-focus': isFocus }">
-    <header v-if="!isFocus" class="app-header">
-      <h1>{{ t("app.title") }}</h1>
-      <p class="tagline">{{ t("app.tagline") }}</p>
-    </header>
+    <aside v-if="!isFocus" class="app-side">
+      <header class="app-header">
+        <h1>{{ t("app.title") }}</h1>
+        <p class="tagline">{{ t("app.tagline") }}</p>
+      </header>
+      <BarNavigation />
+    </aside>
     <main class="app-main">
       <p v-if="status.errorLoad" class="error">{{ status.errorLoad }}</p>
       <RouterView v-if="status.isLoaded" :key="String(route.name)" />
     </main>
-    <nav v-if="!isFocus" class="app-nav">
-      <RouterLink v-for="link in links" :key="link.name" :to="{ name: link.name }" class="nav-link">
-        <span class="nav-icon" aria-hidden="true">{{ link.icon }}</span>
-        <span>{{ t(`nav.${link.label}`) }}</span>
-      </RouterLink>
-    </nav>
   </div>
 </template>
 
@@ -21,25 +18,21 @@
 import { computed, defineComponent, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
+import BarNavigation from "./Components/BarNavigation.vue";
 import { useLearner } from "./Composables/UseLearner";
 
-/** Root layout: header, routed view and bottom navigation (hidden during practice). */
+/** Root layout: header + navigation (bottom bar on phones, sidebar on wide screens) and the routed view; chrome is hidden during practice. */
 export default defineComponent({
   name: "App",
+  components: { BarNavigation },
   setup() {
     const { t, locale } = useI18n();
     const route = useRoute();
     const { status, settings, loadLearner } = useLearner();
     locale.value = settings.locale;
     const isFocus = computed(() => route.meta.isFocus === true);
-    const links = [
-      { name: "home", label: "home", icon: "🏠" },
-      { name: "stats", label: "stats", icon: "📈" },
-      { name: "words", label: "words", icon: "📚" },
-      { name: "settings", label: "settings", icon: "⚙️" },
-    ];
     onMounted(() => void loadLearner());
-    return { t, route, status, isFocus, links };
+    return { t, route, status, isFocus };
   },
 });
 </script>
@@ -49,6 +42,9 @@ export default defineComponent({
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+.app-side {
+  display: contents;
 }
 .app-header {
   padding: calc(env(safe-area-inset-top) + 14px) 16px 4px;
@@ -79,34 +75,38 @@ export default defineComponent({
   padding-top: calc(env(safe-area-inset-top) + 10px);
   padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
 }
-.app-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-line);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-.nav-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 8px 0;
-  font-size: 0.72rem;
-  color: var(--color-muted);
-  text-decoration: none;
-}
-.nav-link.router-link-exact-active {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-.nav-icon {
-  font-size: 1.3rem;
-}
 .error {
   color: var(--color-wrong);
+}
+
+@media (min-width: 900px) {
+  .app:not(.is-focus) {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .app-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-line);
+  }
+  .app-header {
+    padding: 0 14px;
+    margin: 0;
+  }
+  .app-main {
+    max-width: 1120px;
+    padding: 28px 32px 40px;
+  }
+  .is-focus .app-main {
+    max-width: 760px;
+    padding-top: 32px;
+  }
 }
 </style>
