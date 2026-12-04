@@ -13,8 +13,13 @@ export interface ScoreAnswer {
   optionsShown: string[];
 }
 
-/** Scores an answer; `answer` is an option id, tone, sequence, syllable, diagram index or typed pinyin depending on the item kind. */
+/** Scores an answer; `answer` is an option id, tone, sequence, syllable, diagram index or typed pinyin depending on the item kind. An empty answer means "I don't know". */
 export function scoreAnswer(item: ItemTask, answer: string): ScoreAnswer {
+  const score = scoreAnswerRaw(item, answer);
+  return answer === "" && score.correct === false ? { ...score, errorTag: "" } : score;
+}
+
+function scoreAnswerRaw(item: ItemTask, answer: string): ScoreAnswer {
   switch (item.kind) {
     case "pictureChoice": {
       const chosen = item.options.find((o) => o.wordId === answer);
@@ -22,7 +27,7 @@ export function scoreAnswer(item: ItemTask, answer: string): ScoreAnswer {
       return { response: answer, expected: item.wordId, correct, errorTag: correct ? "" : tagErrorSound(item.syllables, chosen?.syllables ?? []), optionsShown: item.options.map((o) => o.wordId) };
     }
     case "toneChoice": {
-      const correct = Number(answer) === item.answer;
+      const correct = answer !== "" && Number(answer) === item.answer;
       return { response: answer, expected: String(item.answer), correct, errorTag: correct ? "" : "tone", optionsShown: item.tones.map(String) };
     }
     case "toneSequenceChoice": {
@@ -47,7 +52,7 @@ export function scoreAnswer(item: ItemTask, answer: string): ScoreAnswer {
       return { response: parseInputPinyin(answer).join(" "), expected: item.syllables.join(" "), correct: score.isCorrect, errorTag, optionsShown: [] };
     }
     case "roleChoice": {
-      const correct = Number(answer) === item.answerIndex;
+      const correct = answer !== "" && Number(answer) === item.answerIndex;
       return { response: answer, expected: String(item.answerIndex), correct, errorTag: correct ? "" : "syntax", optionsShown: item.options.map((o) => `${o.idFirst}>${o.idSecond}`) };
     }
     case "intro":
