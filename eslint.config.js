@@ -16,6 +16,8 @@ export default tseslint.config(
   {
     rules: {
       "vue/multi-word-component-names": "off",
+      // TypeScript already checks undefined identifiers (including DOM globals).
+      "no-undef": "off",
     },
   },
   prettier,
