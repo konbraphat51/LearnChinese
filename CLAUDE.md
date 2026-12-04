@@ -140,3 +140,24 @@ export default {
 ## Claude Notes
 
 =Claude can freely edit below this line. Use this area to share project knowledge throught different chat sessions. Capture conventions, structure, commands, and gotchas so that agents joining later stay consistent with existing decisions.=
+
+### Project overview
+
+- Sound-first Mandarin trainer for Japanese speakers; client-only Vue 3 PWA. Spec: `Docs/DesignSpec.md` (original: `DesignSpec.ja.md`), structure: `Docs/Architecture.md`.
+- Layers: `Src/Domain` (pure TS, unit-tested, no Vue/DOM) → `Src/Services` (IndexedDB, TTS, export) → `Src/Composables` → `Src/Components` / `Src/Views`.
+- The append-only event log (`StoreEvent`) is the source of truth. `ModelLearner.rebuild(events)` replays it on startup; never store derived state.
+
+### Commands
+
+- `pnpm format:check && pnpm lint && pnpm test && pnpm build` before every commit (CI runs the same).
+- `pnpm content:build` regenerates `Src/Content/Words.json` from `Content/WordAnnotations.psv` + `Content/Vendor/Hsk30.csv`. Edit the PSV, never the JSON.
+
+### Gotchas
+
+- TypeScript is pinned to `~5.9`; TS 7 breaks `vue-tsc`.
+- `vite.config.ts` imports `defineConfig` from `vitest/config` (needed for the `test` key). `publicDir` is `Public`, `base` is `./` (GitHub Pages subpath).
+- Events passed to IndexedDB must be plain objects: `StoreEvent` JSON-copies them because Vue reactive arrays raise `DataCloneError`.
+- Grammar mastery and level-ups must ignore diagnosis and hinted answers; E2 is enabled only after the first E1 success (also in diagnosis).
+- Naming: head noun first for classes/files (`ModelLearner`, `TaskToneChoice`, `ViewStats`); functions start with a verb.
+- Layout: one breakpoint at 900 px (phone column + bottom tab bar below, sidebar + `.layout-cards` columns above). Keyboard shortcuts in `UseShortcutsTask` rely on the `.option` / `.button-primary` / `.button-play` classes; keep them on task controls.
+- Frontend debugging: `pnpm build && pnpm preview --port 4173`, then drive it with Playwright (Pixel 7 device, plus 1366×768 / 1920×1080 for PC). Headless Chromium has no zh-CN voice, so the voice banner always shows there; seed IndexedDB events to reach later screens (e.g. T3).
