@@ -103,4 +103,15 @@ export default defineComponent({
   font-size: 0.7rem;
   color: var(--color-muted);
 }
+
+@media (min-width: 900px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+  .list-words {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    column-gap: 24px;
+  }
+}
 </style>

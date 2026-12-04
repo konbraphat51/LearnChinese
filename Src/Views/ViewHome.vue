@@ -1,6 +1,6 @@
 <template>
-  <div class="view-home">
-    <BannerVoice />
+  <div class="view-home layout-cards">
+    <BannerVoice class="span-all" />
     <section v-if="!model.isDiagnosed" class="card card-highlight">
       <h2>{{ t("home.diagnosisTitle") }}</h2>
       <p>{{ t("home.diagnosisBody") }}</p>
@@ -65,11 +65,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.view-home {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
 .tiles {
   display: grid;
   grid-template-columns: 1fr 1fr;

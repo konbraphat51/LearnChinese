@@ -1,5 +1,5 @@
 <template>
-  <div class="view-stats">
+  <div class="view-stats layout-cards">
     <section class="card">
       <h2>{{ t("stats.gapTitle") }}</h2>
       <p class="explain">{{ t("stats.gapExplain") }}</p>
@@ -146,11 +146,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.view-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
 .explain {
   font-size: 0.85rem;
   color: var(--color-muted);

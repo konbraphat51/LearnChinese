@@ -1,5 +1,5 @@
 <template>
-  <div class="view-settings">
+  <div class="view-settings layout-cards">
     <section class="card">
       <label class="field">
         <span>{{ t("settings.language") }}</span>
@@ -84,11 +84,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.view-settings {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
 .field {
   display: flex;
   flex-direction: column;

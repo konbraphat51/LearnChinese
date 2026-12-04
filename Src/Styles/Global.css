@@ -277,3 +277,26 @@ h3 {
   text-align: left;
   font-weight: 500;
 }
+
+/* Card stack: one column on phones, balanced columns on wide screens. */
+.layout-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 900px) {
+  .layout-cards {
+    display: block;
+    column-count: 2;
+    column-gap: 20px;
+  }
+  .layout-cards > * {
+    break-inside: avoid;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+  }
+  .layout-cards > .span-all {
+    column-span: all;
+  }
+}
