@@ -135,3 +135,11 @@ export interface ResultTask {
   errorTag: TagError;
   speakerId: string;
 }
+
+/** What a task component emits when the learner answers. */
+export interface PayloadAnswer {
+  answer: string;
+  replays: number;
+  supportsUsed: string[];
+  speakerId: string;
+}
