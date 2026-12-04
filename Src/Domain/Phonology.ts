@@ -96,3 +96,14 @@ export function tagErrorSound(target: readonly string[], chosen: readonly string
   }
   return tag === "" ? "lexical" : tag;
 }
+
+/** Lists the contrasts a syllable can be confused in (used for production statistics). */
+export function listContrastsSyllable(syllable: string): ContrastSegment[] {
+  const { initial, final } = decomposeSyllable(syllable);
+  const contrasts: ContrastSegment[] = [];
+  if (pairsAspiration.some(([a, b]) => a === initial || b === initial)) contrasts.push("aspiration");
+  if (pairsRetroflex.some(([a, b]) => a === initial || b === initial)) contrasts.push("retroflex");
+  if (pairsNasal.some(([a, b]) => a === final || b === final)) contrasts.push("nasal");
+  if ((final === "u" || final === "v") && (initial === "l" || initial === "n" || initial === "")) contrasts.push("umlaut");
+  return contrasts;
+}
